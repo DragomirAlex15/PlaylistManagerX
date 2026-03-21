@@ -1,30 +1,23 @@
 import tkinter as tk
-import yt_dlp
+import subprocess
 import os
 
-def press_buton():
+def press_button():
     link = entry_link.get()
-
-    download_folder = r"D:\1.BimmerGarage\PlaylistManagerX\Downloads"
+    download_folder = os.path.join(os.getcwd(), "Downloads")
     os.makedirs(download_folder, exist_ok=True)
 
-    ydl_opts = {
-        'outtmpl': download_folder + '/%(title)s.%(ext)s',
-        'format': 'mp4/bestvideo+bestaudio/best',
-        'merge_output_format': 'mp4',
-        'ignoreerrors': True,
-        'noplaylist': False
-    }
-
     try:
-        with yt_dlp.YoutubeDL(ydl_opts) as ydl:
-            ydl.download([link])
-
+        subprocess.run([
+            "yt-dlp.exe",
+            "-o", f"{download_folder}/%(title)s.%(ext)s",
+            "-f", "mp4",
+            link
+        ])
         print("Download complet!")
     except Exception as e:
         print("Eroare:", e)
 
-# UI
 root = tk.Tk()
 root.title("PlaylistManagerX")
 root.geometry("300x150")
